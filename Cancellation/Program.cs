@@ -9,15 +9,23 @@ builder.Configurator.AddCommand<CommandThatWaitsForCancellation>("waitforcancell
 
 await builder.Build().RunAsync();
 
-public class CommandThatWaitsForCancellation(IHostApplicationLifetime applicationLifetime, ILogger<CommandThatWaitsForCancellation> logger) : AsyncCommand
+public class CommandThatWaitsForCancellation(ILogger<CommandThatWaitsForCancellation> logger) : AsyncCommand
 {
     private readonly SemaphoreSlim _semaphore = new(0, 1);
     
-    public override async Task<int> ExecuteAsync(CommandContext context)
+    protected override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
     {
-        logger.LogInformation("Waiting for application stop request");
-        await _semaphore.WaitAsync(applicationLifetime.ApplicationStopping);
+        try
+        {
+            logger.LogInformation("Waiting for application stop request");
+            await _semaphore.WaitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException ex)
+        {
+            logger.LogInformation(ex, "Cancellation received!");
+        }
 
+        logger.LogInformation("Returning exit code 0");
         return 0;
     }
 }
