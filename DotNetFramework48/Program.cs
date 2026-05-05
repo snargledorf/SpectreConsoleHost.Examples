@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -28,7 +29,7 @@ namespace DotNetFramework48
             _logger = logger;
         }
 
-        public override async Task<int> ExecuteAsync(CommandContext context)
+        protected override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
         {
             _logger.LogInformation("Waiting for 10 seconds or application stop request");
             

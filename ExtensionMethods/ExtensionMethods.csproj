@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="SpectreConsoleHost" Version="1.1.0" />
+      <PackageReference Include="SpectreConsoleHost" Version="2.1.0" />
     </ItemGroup>
 
 </Project>

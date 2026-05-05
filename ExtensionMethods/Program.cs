@@ -14,7 +14,7 @@ await builder.Build().RunAsync();
 
 public class DefaultCommand(ILogger<DefaultCommand> logger) : AsyncCommand
 {
-    public override Task<int> ExecuteAsync(CommandContext context)
+    protected override Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
     {
         logger.LogInformation("Default command executed");
         return Task.FromResult(0);
@@ -23,7 +23,7 @@ public class DefaultCommand(ILogger<DefaultCommand> logger) : AsyncCommand
 
 public class ExampleCommand(ILogger<ExampleCommand> logger) : AsyncCommand
 {
-    public override Task<int> ExecuteAsync(CommandContext context)
+    protected override Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
     {
         logger.LogInformation("Example command executed");
         return Task.FromResult(0);
